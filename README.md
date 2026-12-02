@@ -57,6 +57,30 @@ persistent module and does not pay that cost per turn.
 The loop uses Silero VAD, Moonshine STT, the crisis gate, EmoSApp and Piper TTS.
 Speaking during playback stops the reply and returns to listening.
 
+## Android quickstart
+
+Requirements: JDK 17+ (the verified build used JDK 19), Android SDK platform 36
+and build-tools 36.0.0. Point `android/local.properties` at your SDK, then build
+from `android/`:
+
+```powershell
+$env:JAVA_HOME = "C:\path\to\jdk"
+.\gradlew.bat :app:assembleStandardDebug
+.\gradlew.bat :app:testStandardDebugUnitTest
+```
+
+`standard` can download models on first run. `strict` has no `INTERNET`
+permission and requires side-loading the models into the app-private
+`files/models/` directory (use `adb shell run-as com.serein.app` with the
+debug build). Both flavors produce an APK under
+`android/app/build/outputs/apk/<flavor>/debug/`. Model weights are not bundled,
+so the first launch needs about 2.1 GB of free space before inference is ready.
+
+On Windows, if the project path contains spaces and Gradle reports
+`Could not find or load main class`, run Gradle with a short `PATH`
+(`C:\Windows\System32;C:\Windows;%JAVA_HOME%\bin`); this keeps the test worker
+command below the Windows limit.
+
 ## Models
 
 | Model | Size | Role |

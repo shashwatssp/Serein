@@ -107,15 +107,32 @@ Checked against the live Hugging Face API and LFS metadata:
 - Helplines are data, not code, and carry a `last_verified` date. They must be
   re-verified before any release.
 
-## 2026-12-02 - Android versions
+## 2026-12-02 - Android versions verified
 
-Resolved from Google Maven and Maven Central metadata, using current stable
-(non-alpha) releases:
+The first Android build now compiles, packages and passes unit tests:
 
 - Android Gradle Plugin 9.5.3, Gradle 9.9.3, Kotlin 2.3.21, KSP 2.3.14.
-- Compose BOM 2026.11.01, compileSdk/targetSdk 36, minSdk 28, arm64-v8a only.
-- Room 2.8.5 with SQLCipher for Android 4.21.0.
-- ExecuTorch 0.5.0 is pinned to match the exported EmoSApp `.pte`, even though
-  newer ExecuTorch versions exist. A newer runtime may reject the 0.5.x
-  flatbuffer.
+- compileSdk/targetSdk 36, minSdk 28, Java/Kotlin target 17.
+- Compose BOM pinned to `2025.09.01` (Compose 1.9.2, Material3 1.4.0).
+  BOM `2026.11.01` pulls `material3-ripple-android:1.5.0`, which requires
+  compileSdk 37; AGP 9.5.3 only supports API 36.1.
+- `androidx.core:core` and `core-ktx` are forced to 1.17.0 because newer
+  AndroidX releases also require compileSdk 37. Both AARs were checked to have
+  `minCompileSdk=36`.
+- Room 2.8.4 with SQLCipher for Android 4.21.0.
+- The APK ships `arm64-v8a` and `x86_64`. ExecuTorch 0.5.0 only publishes those
+  ABIs, so 32-bit devices would install but fail to load the model.
+- `:app:assembleStandardDebug`, `:app:assembleStrictDebug`,
+  `:app:testStandardDebugUnitTest` and `:app:testStrictDebugUnitTest` all pass.
+  The standard APK has `INTERNET`; the strict APK does not. `lintStandardDebug`
+  completes with warnings only.
+- Known packaging risk: ExecuTorch 0.5.0's `libexecutorch.so` is not 16 KB page
+  aligned. It is pinned because it matches the exported EmoSApp `.pte`; do not
+  upgrade the runtime without re-exporting and re-testing the model.
+- `Build.VERSION_CODES.R` gates the microphone foreground-service type because
+  `FOREGROUND_SERVICE_TYPE_MICROPHONE` was added in API 30.
+- Windows path workaround: if the project path contains spaces, Gradle's test
+  worker can hit `Could not find or load main class S` because the long
+  `java.library.path` pushes it to a Java `@argfile`. Running Gradle with a short
+  `PATH` avoids the argfile. No project files need to move.
 - No Hilt, no analytics, no crash reporting, no remote config.

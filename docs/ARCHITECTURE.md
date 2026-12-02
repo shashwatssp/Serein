@@ -35,12 +35,21 @@ speaker <- Piper TTS <- sentence splitter <- output gate <- model reply
 
 - `standard` flavor: `INTERNET` only for first-run model download.
 - `strict` flavor: no `INTERNET`; models are side-loaded with adb.
-- ExecuTorch `LlamaModule` loads `QAT-LoRA_fine_tuned_model.pte` and `tokenizer.bin`
-  from app-private storage.
-- sherpa-onnx provides VAD, Moonshine and Piper from the APK assets.
-- Room + SQLCipher stores sessions only if the user enables history.
-- Foreground service keeps the microphone session alive; a notification is required
-  by Android and is always shown while listening.
+- `data/ModelInstaller.kt` downloads with resume support, verifies SHA-256 and
+  extracts `.tar.bz2` archives without path traversal. `data/Models.kt` maps
+  `shared/models_manifest.json` roles to app-private paths.
+- `llm/ExecuTorchEngine.kt` keeps one ExecuTorch `LlamaModule` loaded with
+  `QAT-LoRA_fine_tuned_model.pte` and `tokenizer.bin`.
+- `voice/Speech.kt` wraps sherpa-onnx VAD, Moonshine and Piper; `voice/VoiceLoop.kt`
+  owns barge-in, crisis routing and turn recording.
+- `safety/CrisisGate.kt` loads `shared/crisis_rules.json` from the APK assets and
+  applies the same input and output gates as the desktop harness.
+- `data/SessionStore.kt` uses Room + SQLCipher with an Android Keystore-wrapped
+  passphrase; history stays off until the user enables it.
+- `service/ListeningService.kt` is a microphone foreground service with the
+  required persistent notification.
+- The APK ships `arm64-v8a` and `x86_64` native libraries. ExecuTorch 0.5.0 has
+  no 32-bit Android build, so `armeabi-v7a` and `x86` are excluded.
 
 ## Privacy invariants
 

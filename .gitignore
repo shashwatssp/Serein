@@ -31,6 +31,7 @@ build/
 android/**/build/
 android/local.properties
 android/.kotlin/
+android/app/src/main/assets/shared/
 *.iml
 .idea/
 

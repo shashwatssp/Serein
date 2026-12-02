@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Serein</string>
+    <string name="caution">Do not take life advice from this app.</string>
+    <string name="listening">Listening</string>
+    <string name="thinking">Serein is thinking</string>
+    <string name="speaking">Serein is speaking</string>
+    <string name="start_listening">Start listening</string>
+    <string name="stop_listening">Stop</string>
+    <string name="microphone_permission">Serein needs the microphone to listen. Audio is processed on this device.</string>
+    <string name="crisis_title">You matter</string>
+    <string name="notification_channel">Listening session</string>
+    <string name="notification_title">Serein is listening</string>
+    <string name="notification_text">Tap to return to Serein.</string>
+</resources>
