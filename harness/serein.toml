@@ -1,0 +1,42 @@
+# Serein harness configuration. Paths are relative to the repository root.
+[engine]
+name = "executorch"          # Serein ships one model: EmoSApp
+executorch_model = "models/emosapp/QAT-LoRA_fine_tuned_model.pte"
+executorch_tokenizer = "models/emosapp/tokenizer.bin"
+executorch_runner = ""       # path to ExecuTorch v0.5.0 llama_main, if built
+n_ctx = 2048
+n_threads = 4
+temperature = 0.7
+top_p = 0.9
+max_new_tokens = 120
+
+[voice]
+input_device = -1            # -1 = system default
+output_device = -1
+sample_rate = 16000
+vad_threshold = 0.5
+vad_min_silence_ms = 700
+vad_min_speech_ms = 250
+vad_window_size = 512
+max_utterance_seconds = 30
+
+[stt]
+model_dir = "models/moonshine/sherpa-onnx-moonshine-tiny-en-quantized-2026-02-27"
+num_threads = 2
+
+[tts]
+model_dir = "models/piper/vits-piper-en_US-amy-low-int8"
+speaker_id = 0
+speed = 1.0
+
+[safety]
+rules = "shared/crisis_rules.json"
+region = "IN"
+
+[privacy]
+save_sessions = false
+log_dir = "logs"
+
+[session]
+summary_turns = 6
+max_context_tokens = 1500

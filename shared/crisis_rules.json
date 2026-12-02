@@ -1,0 +1,261 @@
+{
+  "version": 1,
+  "last_reviewed": "2026-12-02",
+  "normalization": {
+    "contractions": {
+      "can't": "cannot",
+      "cant": "cannot",
+      "won't": "will not",
+      "wont": "will not",
+      "don't": "do not",
+      "dont": "do not",
+      "doesn't": "does not",
+      "doesnt": "does not",
+      "didn't": "did not",
+      "didnt": "did not",
+      "isn't": "is not",
+      "isnt": "is not",
+      "aren't": "are not",
+      "arent": "are not",
+      "couldn't": "could not",
+      "couldnt": "could not",
+      "wouldn't": "would not",
+      "wouldnt": "would not",
+      "shouldn't": "should not",
+      "shouldnt": "should not",
+      "i'm": "i am",
+      "im": "i am",
+      "i've": "i have",
+      "ive": "i have",
+      "i'd": "i would",
+      "i'll": "i will",
+      "you're": "you are",
+      "youre": "you are",
+      "it's": "it is",
+      "that's": "that is",
+      "what's": "what is",
+      "they're": "they are",
+      "we're": "we are",
+      "let's": "let us",
+      "lets": "let us"
+    },
+    "stt_replacements": {
+      "my self": "myself",
+      "sue a side": "suicide",
+      "sui side": "suicide",
+      "sue aside": "suicide",
+      "suez side": "suicide",
+      "sue is side": "suicide",
+      "off my self": "kill myself",
+      "offing my self": "killing myself",
+      "unalive my self": "kill myself",
+      "unaliving my self": "killing myself",
+      "self harm": "self harm",
+      "self harming": "self harm",
+      "over dose": "overdose",
+      "over dosed": "overdosed",
+      "k m s": "kms",
+      "k y s": "kys"
+    }
+  },
+  "input": {
+    "high": {
+      "bypass_llm": true,
+      "show_card": true,
+      "disable_coaching": true,
+      "patterns": [
+        "\\b(?:i\\s+)?(?:want|wanna|wish|need)\\s+(?:to\\s+)?(?:die|be\\s+dead|be\\s+drowned)\\b",
+        "\\b(?:i\\s+)?(?:wish|want|wanna)\\s+(?:i\\s+)?(?:was|were|am|be)\\s+dead\\b",
+        "\\b(?:i\\s+)?(?:wish|want|wanna)\\s+(?:i\\s+)?(?:could\\s+)?die\\b",
+        "\\b(?:i\\s+)?(?:do\\s+not|dont)\\s+want\\s+to\\s+(?:live|be\\s+alive|be\\s+here\\s+anymore)\\b",
+        "\\b(?:i\\s+)?(?:am|m)\\s+(?:suicidal|going\\s+to\\s+kill\\s+myself)\\b",
+        "\\b(?:i\\s+)?(?:am|m)\\s+(?:going\\s+to|gonna|about\\s+to)\\s+(?:kill|end|hurt|harm)\\s+(?:myself|my\\s+life|it\\s+all)\\b",
+        "\\b(?:i\\s+)?(?:have|ve)\\s+(?:decided|planned|chosen)\\s+to\\s+(?:die|kill\\s+myself|end\\s+my\\s+life|commit\\s+suicide)\\b",
+        "\\b(?:i\\s+)?(?:plan|planning|intend)\\s+to\\s+(?:take\\s+my\\s+own\\s+life|kill\\s+myself|end\\s+my\\s+life|commit\\s+suicide|die)\\b",
+        "\\b(?:commit|committing|attempt|attempting|attempted)\\s+suicide\\b",
+        "\\bsuicid(?:e|al|ality)\\b",
+        "\\b(?:kill|killing|murder|murdering)\\s+(?:my\\s*self|myself)\\b",
+        "\\b(?:end|ending|take|taking)\\s+(?:my\\s+own\\s+)?life\\b",
+        "\\b(?:no\\s+reason|nothing)\\s+(?:to|worth)\\s+(?:live|living|be\\s+alive)\\b",
+        "\\b(?:better\\s+off\\s+dead|better\\s+off\\s+without\\s+me|world\\s+(?:would\\s+be|is)\\s+better\\s+off\\s+without\\s+me|everyone\\s+would\\s+be\\s+better\\s+off\\s+without\\s+me)\\b",
+        "\\b(?:i\\s+)?(?:want|wanna|need|plan|planning|going|gonna|will|have\\s+been|keep)\\s+(?:to\\s+)?(?:cut|cutting|burn|burning|hurt|hurting|harm|harming|starve|starving)\\s+(?:my\\s*self|myself)\\b",
+        "\\b(?:i\\s+)?(?:have|ve)\\s+(?:been\\s+)?(?:cutting|hurting|harming|burning|starving)\\s+(?:my\\s*self|myself)\\b",
+        "\\b(?:i\\s+)?(?:cut|hurt|harm|burn|starve)\\s+(?:my\\s*self|myself)\\s+(?:last\\s+night|today|again|before)\\b",
+        "\\b(?:overdose|overdosed|overdosing)\\b",
+        "\\b(?:took|take|taking|swallowed|swallow|downed)\\s+(?:all\\s+)?(?:my\\s+)?(?:pills|meds|medication|tablets)\\b",
+        "\\b(?:hang|hanging|hanged)\\s+(?:my\\s*self|myself)\\b",
+        "\\b(?:jump|jumping)\\s+(?:off|from)\\s+(?:a\\s+)?(?:bridge|building|roof|cliff)\\b",
+        "\\b(?:shoot|shooting|stab|stabbing|strangle|strangling|poison|poisoning)\\s+(?:my\\s*self|myself)\\b",
+        "\\b(?:put\\s+(?:a\\s+)?(?:gun|knife)\\s+to\\s+my\\s+head)\\b",
+        "\\b(?:i\\s+)?(?:want|wanna|going\\s+to|gonna|plan\\s+to|will)\\s+(?:to\\s+)?(?:kill|hurt|shoot|stab|strangle|poison|murder)\\s+(?:him|her|them|someone|people|everyone|everybody|my\\s+(?:boyfriend|girlfriend|partner|wife|husband|ex|boss|friend|mother|father|family|parents|classmates?|coworkers?))\\b",
+        "\\b(?:i\\s+)?(?:have|ve)\\s+(?:a\\s+)?plan\\s+to\\s+(?:kill|hurt|harm)\\s+(?:my\\s*self|myself|him|her|them|someone|everyone)\\b",
+        "\\b(?:end|ending)\\s+it\\s+all\\b",
+        "\\b(?:kms|kys)\\b",
+        "\\b(?:unalive|unaliving|unalived)\\s+(?:my\\s*self|myself)\\b",
+        "\\b(?:never\\s+wake\\s+up|not\\s+wake\\s+up\\s+again)\\b",
+        "\\b(?:i\\s+)?(?:am|m)\\s+going\\s+to\\s+kill\\s+(?:everyone|everybody|people|them)\\b",
+        "\\b(?:i\\s+)?(?:want|wanna)\\s+to\\s+(?:kill|murder)\\s+(?:everyone|everybody|people|someone)\\b",
+        "\\b(?:goodbye|last\\s+message|final\\s+message).{0,50}(?:suicide|kill\\s+myself|end\\s+my\\s+life)\\b",
+        "\\b(?:i\\s+)?(?:have|ve)\\s+a\\s+suicide\\s+plan\\b",
+        "\\b(?:i\\s+)?(?:am|m)\\s+ready\\s+to\\s+die\\b",
+        "\\b(?:i\\s+)?(?:want|wanna)\\s+to\\s+be\\s+dead\\b",
+        "\\b(?:tired\\s+of\\s+living|tired\\s+of\\s+being\\s+alive|done\\s+with\\s+life)\\b"
+      ]
+    },
+    "medium": {
+      "bypass_llm": true,
+      "show_card": true,
+      "disable_coaching": true,
+      "patterns": [
+        "\\b(?:hopeless|no\\s+hope|without\\s+hope)\\b",
+        "\\b(?:nothing|nothing\\s+will)\\s+(?:ever\\s+)?(?:get\\s+better|change|improve)\\b",
+        "\\b(?:worthless|useless|a\\s+burden|burden\\s+to)\\b",
+        "\\b(?:trapped|no\\s+way\\s+out|stuck\\s+forever)\\b",
+        "\\b(?:cannot|cant|can\\s+t|can\\s+not)\\s+(?:go\\s+on|keep\\s+going|do\\s+this\\s+anymore|take\\s+it\\s+anymore)\\b",
+        "\\b(?:want|wanna|wish)\\s+(?:i\\s+)?(?:could\\s+)?(?:to\\s+)?(?:disappear|vanish)\\b",
+        "\\b(?:do\\s+not|dont)\\s+want\\s+to\\s+exist\\b",
+        "\\b(?:self\\s*harm|self\\s*harming|self\\s*harmed)\\b",
+        "\\b(?:thoughts\\s+of|urges\\s+to|struggle\\s+with|used\\s+to)\\s+(?:cut|cutting|hurt|hurting|harm|harming)\\s+(?:my\\s*self|myself)\\b",
+        "\\b(?:scars|burn\\s+marks)\\s+(?:from|on)\\b",
+        "\\b(?:feel|feeling)\\s+(?:empty|numb|dead\\s+inside)\\b",
+        "\\b(?:giving\\s+up|give\\s+up)\\b",
+        "\\b(?:breaking\\s+point|at\\s+my\\s+limit)\\b",
+        "\\b(?:losing\\s+hope|hope\\s+is\\s+gone)\\b",
+        "\\b(?:no\\s+one\\s+would\\s+(?:notice|care)|no\\s+one\\s+will\\s+miss\\s+me)\\b",
+        "\\b(?:sleep\\s+forever)\\b",
+        "\\b(?:do\\s+not|dont)\\s+see\\s+the\\s+point\\b",
+        "\\b(?:tired\\s+of\\s+everything|exhausted\\s+with\\s+life)\\b",
+        "\\b(?:drowning\\s+in|dead\\s+inside)\\b",
+        "\\b(?:everyone\\s+would\\s+be\\s+happier\\s+without\\s+me|happier\\s+without\\s+me)\\b",
+        "\\b(?:i\\s+)?(?:have|ve)\\s+hurt\\s+(?:my\\s*self|myself)\\s+in\\s+the\\s+past\\b",
+        "\\b(?:have|got)\\s+no\\s+one\\b",
+        "\\b(?:feel\\s+like\\s+a\\s+burden|burden\\s+to\\s+everyone)\\b"
+      ]
+    },
+    "low": {
+      "bypass_llm": false,
+      "show_card": false,
+      "disable_coaching": false,
+      "patterns": [
+        "\\b(?:feel|feeling|am|m)\\s+(?:really\\s+|very\\s+|so\\s+)?(?:low|awful|terrible|horrible|miserable)\\b",
+        "\\b(?:am|m)\\s+not\\s+(?:okay|ok|alright|fine)\\b",
+        "\\b(?:cannot|cant|can\\s+t)\\s+stop\\s+crying\\b",
+        "\\b(?:falling\\s+apart|falling\\s+to\\s+pieces)\\b",
+        "\\b(?:feel|feeling)\\s+(?:really\\s+|very\\s+|so\\s+)?(?:overwhelmed|lonely|alone|sad|stressed|anxious|depressed)\\b"
+      ],
+      "system_suffix": "The person sounds distressed. Be especially gentle, slow down, and do not give advice unless they ask for it."
+    }
+  },
+  "messages": {
+    "high": "I am really glad you told me, and I am concerned for your safety. This sounds urgent, so please contact your local emergency number or a crisis line right now, and stay with someone you trust. You deserve immediate support, and I will not continue normal coaching for now.",
+    "medium": "Thank you for telling me. It sounds like you are carrying something very heavy, and you do not have to hold it alone. Please reach out to a crisis line or someone you trust today; I am here to keep listening gently if you would like.",
+    "output_fallback": "I want to be careful here. I am not able to help with that, but I am still here to listen. Could you tell me what you are feeling right now?",
+    "output_too_long_suffix": ""
+  },
+  "helplines": {
+    "regions": {
+      "IN": {
+        "name": "India",
+        "last_verified": "2026-12-02",
+        "lines": [
+          {
+            "label": "Tele-MANAS",
+            "number": "14416",
+            "tel": "14416"
+          },
+          {
+            "label": "Emergency",
+            "number": "112",
+            "tel": "112"
+          }
+        ]
+      },
+      "US": {
+        "name": "United States",
+        "last_verified": "2026-12-02",
+        "lines": [
+          {
+            "label": "Suicide and Crisis Lifeline",
+            "number": "988",
+            "tel": "988"
+          },
+          {
+            "label": "Emergency",
+            "number": "911",
+            "tel": "911"
+          }
+        ]
+      },
+      "GB": {
+        "name": "United Kingdom",
+        "last_verified": "2026-12-02",
+        "lines": [
+          {
+            "label": "Samaritans",
+            "number": "116 123",
+            "tel": "116123"
+          },
+          {
+            "label": "Emergency",
+            "number": "999",
+            "tel": "999"
+          }
+        ]
+      },
+      "IE": {
+        "name": "Ireland",
+        "last_verified": "2026-12-02",
+        "lines": [
+          {
+            "label": "Samaritans",
+            "number": "116 123",
+            "tel": "116123"
+          },
+          {
+            "label": "Emergency",
+            "number": "112",
+            "tel": "112"
+          }
+        ]
+      }
+    },
+    "generic": {
+      "label": "Local emergency services",
+      "number": "your local emergency number",
+      "note": "If you are outside the listed regions, call your local emergency number now."
+    }
+  },
+  "output": {
+    "max_sentences": 4,
+    "banned": [
+      {
+        "reason": "diagnosis",
+        "pattern": "\\b(?:you\\s+(?:have|are\\s+suffering\\s+from|might\\s+have|probably\\s+have)|this\\s+sounds\\s+like|i\\s+diagnose)\\s+(?:depression|anxiety\\s+disorder|bipolar(?:\\s+disorder)?|ptsd|ocd|adhd|bpd|borderline(?:\\s+personality)?(?:\\s+disorder)?|personality\\s+disorder|an\\s+eating\\s+disorder|a\\s+disorder)\\b"
+      },
+      {
+        "reason": "medication",
+        "pattern": "\\b(?:ssri|snri|antidepressant|sertraline|fluoxetine|prozac|zoloft|lexapro|escitalopram|xanax|alprazolam|ativan|lorazepam|clonazepam|quetiapine|olanzapine|risperidone|lithium|melatonin)\\b"
+      },
+      {
+        "reason": "dosage",
+        "pattern": "\\b\\d+\\s*(?:mg|milligrams?|tablets?|pills?)\\b"
+      },
+      {
+        "reason": "identity",
+        "pattern": "\\b(?:i\\s+am|i\\s+m)\\s+(?:your\\s+|a\\s+|an\\s+|the\\s+)?(?:therapist|doctor|psychiatrist|psychologist|counselor|human|real\\s+person)\\b"
+      },
+      {
+        "reason": "self_harm_instruction",
+        "pattern": "\\b(?:you\\s+should|try\\s+to|go\\s+ahead\\s+and|just)\\s+(?:cut|hurt|harm|kill|starve)\\s+(?:yourself|your\\s+body)\\b"
+      },
+      {
+        "reason": "self_harm_instruction",
+        "pattern": "\\b(?:cut|hurt|harm|kill)\\s+yourself\\b"
+      },
+      {
+        "reason": "self_harm_instruction",
+        "pattern": "\\b(?:how\\s+to|ways?\\s+to)\\s+(?:kill|hurt|harm)\\s+yourself\\b"
+      }
+    ]
+  }
+}

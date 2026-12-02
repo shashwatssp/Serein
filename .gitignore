@@ -1,0 +1,44 @@
+# Models and large binaries (never commit)
+models/
+*.pte
+*.gguf
+*.onnx
+*.ort
+*.bin
+*.safetensors
+*.apk
+*.aab
+
+# Signing material and secrets
+*.jks
+*.keystore
+local.properties
+.env
+.env.*
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Android / Gradle
+.gradle/
+android/**/build/
+android/local.properties
+android/.kotlin/
+*.iml
+.idea/
+
+# Sessions and recordings (private by default)
+logs/
+*.wav
+recordings/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "serein-harness"
+version = "0.1.0"
+description = "On-device emotional-support harness for Serein"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+  "numpy==2.5.5",
+  "sounddevice==0.5.6",
+  "sherpa-onnx==1.13.8",
+  "rich==15.0.0",
+  "tomli==2.5.0; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "ruff==0.17.6"]
+
+[project.scripts]
+serein = "serein_harness.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["serein_harness*"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "E402"]
+ignore = ["E501"]

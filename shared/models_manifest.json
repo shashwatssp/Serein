@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-02",
+  "note": "Model files are downloaded by the user. They are never committed to this repository. SHA-256 values were read from the publishers' LFS metadata or computed from the official release asset.",
+  "models": [
+    {
+      "name": "emosapp_qat_lora",
+      "role": "llm",
+      "primary": true,
+      "url": "https://huggingface.co/SIR-Lab/EmoSApp/resolve/main/QAT-LoRA_fine_tuned_model.pte",
+      "size_bytes": 1036858016,
+      "sha256": "7463297f0b7d8030614e67eb9c77b4c72512964baa48f0964ce0091025882681",
+      "dest": "models/emosapp/QAT-LoRA_fine_tuned_model.pte",
+      "license": "CC BY-NC-SA 4.0 plus Llama 3.2 Community License",
+      "license_url": "https://huggingface.co/SIR-Lab/EmoSApp",
+      "non_commercial": true
+    },
+    {
+      "name": "emosapp_tokenizer",
+      "role": "tokenizer",
+      "primary": true,
+      "url": "https://huggingface.co/SIR-Lab/EmoSApp/resolve/main/tokenizer.bin",
+      "size_bytes": 2183982,
+      "sha256": "82e9d31979e92ab929cd544440f129d9ecd797b69e327f80f17e1c50d5551b55",
+      "dest": "models/emosapp/tokenizer.bin",
+      "license": "CC BY-NC-SA 4.0 plus Llama 3.2 Community License",
+      "license_url": "https://huggingface.co/SIR-Lab/EmoSApp",
+      "non_commercial": true
+    },
+    {
+      "name": "moonshine_tiny_en",
+      "role": "stt",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-moonshine-tiny-en-quantized-2026-02-27.tar.bz2",
+      "size_bytes": 29858559,
+      "sha256": "9ec31b342d8fa3240c3b81b8f82e1cf7e3ac467c93ca5a999b741d5887164f8d",
+      "archive": "tar.bz2",
+      "dest": "models/moonshine/sherpa-onnx-moonshine-tiny-en-quantized-2026-02-27",
+      "files": [
+        "encoder_model.ort",
+        "decoder_model_merged.ort",
+        "tokens.txt",
+        "LICENSE"
+      ],
+      "license": "MIT (English models)",
+      "license_url": "https://github.com/moonshine-ai/moonshine",
+      "non_commercial": false
+    },
+    {
+      "name": "silero_vad",
+      "role": "vad",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx",
+      "size_bytes": 643854,
+      "sha256": "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6",
+      "dest": "models/vad/silero_vad.onnx",
+      "license": "MIT",
+      "license_url": "https://github.com/snakers4/silero-vad",
+      "non_commercial": false
+    },
+    {
+      "name": "piper_amy_low",
+      "role": "tts",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-amy-low-int8.tar.bz2",
+      "size_bytes": 21099246,
+      "sha256": "93070ac9fadf512e56c46bdd0c5d2ce96b424fdc4e683d560167410bd2c4df7d",
+      "archive": "tar.bz2",
+      "dest": "models/piper/vits-piper-en_US-amy-low-int8",
+      "files": [
+        "en_US-amy-low.onnx",
+        "tokens.txt",
+        "espeak-ng-data"
+      ],
+      "license": "Piper MIT; voice model card points to Mycroft mimic3-voices dataset license",
+      "license_url": "https://github.com/rhasspy/piper",
+      "non_commercial": false
+    }
+  ]
+}
+
